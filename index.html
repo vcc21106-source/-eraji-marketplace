@@ -5,303 +5,168 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ERaji Marketplace</title>
-
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #f5f6fa;
-  color: #222;
-}
-
-header {
-  background: #14213d;
-  color: white;
-  padding: 20px;
-  text-align: center;
-}
-
-header h1 {
-  font-size: 28px;
-}
-
-header p {
-  margin-top: 8px;
-  color: #ddd;
-}
-
-nav {
-  background: white;
-  padding: 15px;
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-nav a {
-  color: #14213d;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-.hero {
-  background: linear-gradient(135deg,#14213d,#31558c);
-  color: white;
-  text-align: center;
-  padding: 55px 15px;
-}
-
-.hero h2 {
-  font-size: 30px;
-  margin-bottom: 12px;
-}
-
-.hero p {
-  margin-bottom: 20px;
-}
-
-.container {
-  max-width: 1100px;
-  margin: auto;
-  padding: 25px 15px;
-}
-
-.search {
-  width: 100%;
-  padding: 15px;
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  font-size: 16px;
-  margin-bottom: 20px;
-}
-
-.products {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 20px;
-}
-
-.card {
-  background: white;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 3px 12px #00000012;
-  padding-bottom: 18px;
-  text-align: center;
-}
-
-.product-image {
-  height: 160px;
-  background: #e9edf5;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 55px;
-}
-
-.card h3 {
-  margin: 15px 5px 8px;
-}
-
-.card p {
-  color: #666;
-  padding: 5px;
-}
-
-.price {
-  color: #087f5b;
-  font-weight: bold;
-  margin: 12px;
-}
-
-button {
-  background: #14213d;
-  color: white;
-  border: none;
-  padding: 12px 20px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #31558c;
-}
-
-.cart {
-  background: white;
-  padding: 20px;
-  border-radius: 12px;
-  margin-top: 30px;
-}
-
-.cart h2 {
-  margin-bottom: 15px;
-}
-
-.cart-item {
-  padding: 8px 0;
-  border-bottom: 1px solid #eee;
-}
-
-footer {
-  background: #14213d;
-  color: white;
-  text-align: center;
-  padding: 25px;
-  margin-top: 40px;
-}
-
-.empty {
-  color: #888;
-  padding: 15px;
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f6fa;color:#202b40}
+header{background:#14213d;color:white;padding:18px;text-align:center}
+header h1{margin:0;font-size:27px}
+header p{margin:7px 0 0;color:#dce5f5}
+nav{display:flex;justify-content:center;gap:20px;background:white;padding:15px;flex-wrap:wrap}
+nav a{text-decoration:none;color:#14213d;font-weight:bold}
+.hero{background:linear-gradient(120deg,#14213d,#31558c);color:white;text-align:center;padding:45px 15px}
+.hero h2{font-size:27px}
+.hero button{background:#fca311;color:#14213d;font-weight:bold}
+.container{max-width:1100px;margin:auto;padding:22px 15px}
+input{width:100%;padding:14px;border:1px solid #ddd;border-radius:9px;font-size:16px;margin:15px 0}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0 25px}
+button{border:0;border-radius:8px;padding:11px 16px;background:#14213d;color:white;cursor:pointer}
+.categories button.active{background:#fca311;color:#14213d}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
+.card{background:white;border-radius:12px;overflow:hidden;text-align:center;box-shadow:0 3px 12px #0001;padding-bottom:15px}
+.pic{height:120px;background:#e9edf5;display:grid;place-items:center;font-size:48px}
+.card h3{font-size:16px;margin:12px 5px}
+.card p{color:#777;font-size:13px}
+.price{color:#087f5b;font-weight:bold;margin:12px}
+.cart{background:white;border-radius:12px;padding:18px;margin-top:30px}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #eee;flex-wrap:wrap}
+.cart-item button{padding:6px 10px;background:#b42318}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{padding:5px 10px}
+.total{font-size:20px;font-weight:bold;margin:20px 0}
+.empty{text-align:center;color:#888;padding:20px}
+footer{background:#14213d;color:white;text-align:center;padding:25px;margin-top:35px}
 </style>
 </head>
-
 <body>
 
 <header>
-  <h1>ERaji Marketplace</h1>
-  <p>مرحبا بكم في متجر الراجي</p>
+<h1>ERaji Marketplace</h1>
+<p>كل ما تحتاجه تجده في مكان واحد</p>
 </header>
 
 <nav>
-  <a href="#">الرئيسية</a>
-  <a href="#products">المنتجات</a>
-  <a href="#cart">سلة المشتريات</a>
+<a href="#">الرئيسية</a>
+<a href="#products">المنتجات</a>
+<a href="#cart">سلة المشتريات 🛒</a>
 </nav>
 
 <section class="hero">
-  <h2>مرحبا بك في ERaji Marketplace</h2>
-  <p>اكتشف منتجاتنا واستمتع بتجربة تسوق سهلة</p>
-  <a href="#products">
-    <button>اكتشف المنتجات</button>
-  </a>
+<h2>مرحبا بك في متجر الراجي</h2>
+<p>اكتشف أفضل المنتجات بأثمنة مناسبة</p>
+<button onclick="document.getElementById('products').scrollIntoView()">تسوق الآن</button>
 </section>
 
 <main class="container">
+<h2 id="products">🛍️ منتجاتنا</h2>
 
-  <h2 id="products">منتجات المتجر</h2>
+<input id="search" placeholder="ابحث عن منتج..." oninput="render()">
 
-  <br>
+<div class="categories" id="categories"></div>
 
-  <input
-    class="search"
-    id="search"
-    type="search"
-    placeholder="ابحث عن منتج..."
-    oninput="showProducts()"
-  >
+<div class="products" id="productList"></div>
 
-  <div class="products" id="productsList"></div>
-
-  <section class="cart" id="cart">
-    <h2>🛒 سلة المشتريات</h2>
-    <div id="cartItems">
-      <p class="empty">السلة فارغة حاليا</p>
-    </div>
-    <h3 id="total">المجموع: 0 درهم</h3>
-  </section>
-
+<section class="cart" id="cart">
+<h2>🛒 سلة المشتريات</h2>
+<div id="cartItems"><p class="empty">السلة فارغة</p></div>
+<div class="total" id="total">المجموع: 0 درهم</div>
+<button onclick="checkout()">إتمام الطلب</button>
+</section>
 </main>
 
 <footer>
-  <h3>ERaji Marketplace</h3>
-  <p>شكرا لزيارتكم متجرنا</p>
-  <p>© 2026 جميع الحقوق محفوظة</p>
+<h3>ERaji Marketplace</h3>
+<p>متجرك الإلكتروني المغربي</p>
+<p>© 2026 جميع الحقوق محفوظة</p>
 </footer>
 
 <script>
-
-const products = [
-  {
-    id: 1,
-    name: "منتج تجريبي 1",
-    description: "أضف وصف المنتج هنا",
-    price: 100,
-    icon: "📦"
-  },
-  {
-    id: 2,
-    name: "منتج تجريبي 2",
-    description: "أضف وصف المنتج هنا",
-    price: 150,
-    icon: "🛍️"
-  },
-  {
-    id: 3,
-    name: "منتج تجريبي 3",
-    description: "أضف وصف المنتج هنا",
-    price: 200,
-    icon: "🎁"
-  }
+const products=[
+{id:1,name:"قميص رجالي",cat:"الملابس",price:120,icon:"👕"},
+{id:2,name:"حذاء رياضي",cat:"الملابس",price:250,icon:"👟"},
+{id:3,name:"هاتف ذكي",cat:"الإلكترونيات",price:1800,icon:"📱"},
+{id:4,name:"سماعات",cat:"الإلكترونيات",price:150,icon:"🎧"},
+{id:5,name:"مصباح منزلي",cat:"المنزل",price:90,icon:"💡"},
+{id:6,name:"أواني المطبخ",cat:"المنزل",price:130,icon:"🍽️"},
+{id:7,name:"عطر",cat:"الجمال",price:200,icon:"🧴"},
+{id:8,name:"ساعة يد",cat:"الإكسسوارات",price:300,icon:"⌚"}
 ];
 
-let cart = [];
+let selected="الكل";
+let cart={};
 
-function showProducts() {
-  const search = document
-    .getElementById("search")
-    .value.toLowerCase();
+const categories=["الكل","الملابس","الإلكترونيات","المنزل","الجمال","الإكسسوارات"];
 
-  const filtered = products.filter(p =>
-    p.name.toLowerCase().includes(search)
-  );
-
-  const list = document.getElementById("productsList");
-
-  list.innerHTML = filtered.map(p => `
-    <div class="card">
-      <div class="product-image">${p.icon}</div>
-      <h3>${p.name}</h3>
-      <p>${p.description}</p>
-      <div class="price">${p.price} درهم</div>
-      <button onclick="addToCart(${p.id})">
-        أضف إلى السلة
-      </button>
-    </div>
-  `).join("") || "<p>لا توجد منتجات</p>";
+function renderCategories(){
+document.getElementById("categories").innerHTML=
+categories.map(c=>`<button class="${selected===c?'active':''}" onclick="choose('${c}')">${c}</button>`).join("");
 }
 
-function addToCart(id) {
-  const product = products.find(p => p.id === id);
-  cart.push(product);
-  showCart();
+function choose(c){
+selected=c;
+render();
 }
 
-function showCart() {
-  const items = document.getElementById("cartItems");
-  const total = document.getElementById("total");
-
-  if (cart.length === 0) {
-    items.innerHTML = '<p class="empty">السلة فارغة حاليا</p>';
-  } else {
-    items.innerHTML = cart.map((p, i) => `
-      <div class="cart-item">
-        ${p.name} - ${p.price} درهم
-        <button onclick="removeItem(${i})">حذف</button>
-      </div>
-    `).join("");
-  }
-
-  const sum = cart.reduce((s,p) => s + p.price, 0);
-  total.textContent = "المجموع: " + sum + " درهم";
+function render(){
+renderCategories();
+let search=document.getElementById("search").value.toLowerCase();
+let filtered=products.filter(p=>
+(selected==="الكل"||p.cat===selected)&&p.name.toLowerCase().includes(search)
+);
+document.getElementById("productList").innerHTML=filtered.length?
+filtered.map(p=>`
+<div class="card">
+<div class="pic">${p.icon}</div>
+<h3>${p.name}</h3>
+<p>${p.cat}</p>
+<div class="price">${p.price} درهم</div>
+<button onclick="add(${p.id})">أضف للسلة</button>
+</div>`).join(""):"<p>لا توجد منتجات</p>";
+showCart();
 }
 
-function removeItem(index) {
-  cart.splice(index, 1);
-  showCart();
+function add(id){
+cart[id]=(cart[id]||0)+1;
+showCart();
 }
 
-showProducts();
+function change(id,n){
+cart[id]+=n;
+if(cart[id]<=0)delete cart[id];
+showCart();
+}
 
+function showCart(){
+let entries=Object.entries(cart);
+let total=0;
+let html="";
+entries.forEach(([id,qty])=>{
+let p=products.find(x=>x.id==id);
+total+=p.price*qty;
+html+=`
+<div class="cart-item">
+<span>${p.icon} ${p.name}</span>
+<div class="qty">
+<button onclick="change(${id},-1)">−</button>
+${qty}
+<button onclick="change(${id},1)">+</button>
+</div>
+<strong>${p.price*qty} درهم</strong>
+</div>`;
+});
+document.getElementById("cartItems").innerHTML=
+html||'<p class="empty">السلة فارغة</p>';
+document.getElementById("total").textContent="المجموع: "+total+" درهم";
+}
+
+function checkout(){
+if(!Object.keys(cart).length){
+alert("السلة فارغة!");
+return;
+}
+alert("السلة جاهزة! المرحلة القادمة هي ربط الطلبات بالمتجر.");
+}
+
+render();
 </script>
-
 </body>
 </html>
