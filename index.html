@@ -1,172 +1,39 @@
 
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ERaji Marketplace</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f6fa;color:#202b40}
-header{background:#14213d;color:white;padding:18px;text-align:center}
-header h1{margin:0;font-size:27px}
-header p{margin:7px 0 0;color:#dce5f5}
-nav{display:flex;justify-content:center;gap:20px;background:white;padding:15px;flex-wrap:wrap}
-nav a{text-decoration:none;color:#14213d;font-weight:bold}
-.hero{background:linear-gradient(120deg,#14213d,#31558c);color:white;text-align:center;padding:45px 15px}
-.hero h2{font-size:27px}
-.hero button{background:#fca311;color:#14213d;font-weight:bold}
-.container{max-width:1100px;margin:auto;padding:22px 15px}
-input{width:100%;padding:14px;border:1px solid #ddd;border-radius:9px;font-size:16px;margin:15px 0}
-.categories{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0 25px}
-button{border:0;border-radius:8px;padding:11px 16px;background:#14213d;color:white;cursor:pointer}
-.categories button.active{background:#fca311;color:#14213d}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
-.card{background:white;border-radius:12px;overflow:hidden;text-align:center;box-shadow:0 3px 12px #0001;padding-bottom:15px}
-.pic{height:120px;background:#e9edf5;display:grid;place-items:center;font-size:48px}
-.card h3{font-size:16px;margin:12px 5px}
-.card p{color:#777;font-size:13px}
-.price{color:#087f5b;font-weight:bold;margin:12px}
-.cart{background:white;border-radius:12px;padding:18px;margin-top:30px}
-.cart-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #eee;flex-wrap:wrap}
-.cart-item button{padding:6px 10px;background:#b42318}
-.qty{display:flex;align-items:center;gap:8px}
-.qty button{padding:5px 10px}
-.total{font-size:20px;font-weight:bold;margin:20px 0}
-.empty{text-align:center;color:#888;padding:20px}
-footer{background:#14213d;color:white;text-align:center;padding:25px;margin-top:35px}
-</style>
-</head>
-<body>
-
-<header>
-<h1>ERaji Marketplace</h1>
-<p>كل ما تحتاجه تجده في مكان واحد</p>
-</header>
-
-<nav>
-<a href="#">الرئيسية</a>
-<a href="#products">المنتجات</a>
-<a href="#cart">سلة المشتريات 🛒</a>
-</nav>
-
-<section class="hero">
-<h2>مرحبا بك في متجر الراجي</h2>
-<p>اكتشف أفضل المنتجات بأثمنة مناسبة</p>
-<button onclick="document.getElementById('products').scrollIntoView()">تسوق الآن</button>
-</section>
-
-<main class="container">
-<h2 id="products">🛍️ منتجاتنا</h2>
-
-<input id="search" placeholder="ابحث عن منتج..." oninput="render()">
-
-<div class="categories" id="categories"></div>
-
-<div class="products" id="productList"></div>
-
-<section class="cart" id="cart">
-<h2>🛒 سلة المشتريات</h2>
-<div id="cartItems"><p class="empty">السلة فارغة</p></div>
-<div class="total" id="total">المجموع: 0 درهم</div>
-<button onclick="checkout()">إتمام الطلب</button>
-</section>
-</main>
-
-<footer>
-<h3>ERaji Marketplace</h3>
-<p>متجرك الإلكتروني المغربي</p>
-<p>© 2026 جميع الحقوق محفوظة</p>
-</footer>
-
-<script>
-const products=[
-{id:1,name:"قميص رجالي",cat:"الملابس",price:120,icon:"👕"},
-{id:2,name:"حذاء رياضي",cat:"الملابس",price:250,icon:"👟"},
-{id:3,name:"هاتف ذكي",cat:"الإلكترونيات",price:1800,icon:"📱"},
-{id:4,name:"سماعات",cat:"الإلكترونيات",price:150,icon:"🎧"},
-{id:5,name:"مصباح منزلي",cat:"المنزل",price:90,icon:"💡"},
-{id:6,name:"أواني المطبخ",cat:"المنزل",price:130,icon:"🍽️"},
-{id:7,name:"عطر",cat:"الجمال",price:200,icon:"🧴"},
-{id:8,name:"ساعة يد",cat:"الإكسسوارات",price:300,icon:"⌚"}
-];
-
-let selected="الكل";
-let cart={};
-
-const categories=["الكل","الملابس","الإلكترونيات","المنزل","الجمال","الإكسسوارات"];
-
-function renderCategories(){
-document.getElementById("categories").innerHTML=
-categories.map(c=>`<button class="${selected===c?'active':''}" onclick="choose('${c}')">${c}</button>`).join("");
-}
-
-function choose(c){
-selected=c;
-render();
-}
-
-function render(){
-renderCategories();
-let search=document.getElementById("search").value.toLowerCase();
-let filtered=products.filter(p=>
-(selected==="الكل"||p.cat===selected)&&p.name.toLowerCase().includes(search)
-);
-document.getElementById("productList").innerHTML=filtered.length?
-filtered.map(p=>`
-<div class="card">
-<div class="pic">${p.icon}</div>
-<h3>${p.name}</h3>
-<p>${p.cat}</p>
-<div class="price">${p.price} درهم</div>
-<button onclick="add(${p.id})">أضف للسلة</button>
-</div>`).join(""):"<p>لا توجد منتجات</p>";
-showCart();
-}
-
-function add(id){
-cart[id]=(cart[id]||0)+1;
-showCart();
-}
-
-function change(id,n){
-cart[id]+=n;
-if(cart[id]<=0)delete cart[id];
-showCart();
-}
-
-function showCart(){
-let entries=Object.entries(cart);
-let total=0;
-let html="";
-entries.forEach(([id,qty])=>{
-let p=products.find(x=>x.id==id);
-total+=p.price*qty;
-html+=`
-<div class="cart-item">
-<span>${p.icon} ${p.name}</span>
-<div class="qty">
-<button onclick="change(${id},-1)">−</button>
-${qty}
-<button onclick="change(${id},1)">+</button>
-</div>
-<strong>${p.price*qty} درهم</strong>
-</div>`;
-});
-document.getElementById("cartItems").innerHTML=
-html||'<p class="empty">السلة فارغة</p>';
-document.getElementById("total").textContent="المجموع: "+total+" درهم";
-}
-
 function checkout(){
-if(!Object.keys(cart).length){
-alert("السلة فارغة!");
-return;
-}
-alert("السلة جاهزة! المرحلة القادمة هي ربط الطلبات بالمتجر.");
-}
+  if(!Object.keys(cart).length){
+    alert("السلة فارغة!");
+    return;
+  }
 
-render();
-</script>
-</body>
-</html>
+  let name = prompt("ما اسمك؟");
+  if(!name) return;
+
+  let city = prompt("ما هي مدينتك؟");
+  if(!city) return;
+
+  let address = prompt("أدخل عنوان التوصيل:");
+  if(!address) return;
+
+  let message = "طلب جديد من ERaji Marketplace\n\n";
+  message += "الاسم: " + name + "\n";
+  message += "المدينة: " + city + "\n";
+  message += "العنوان: " + address + "\n\n";
+  message += "المنتجات:\n";
+
+  let total = 0;
+
+  Object.entries(cart).forEach(([id,qty])=>{
+    let p = products.find(x=>x.id == id);
+    total += p.price * qty;
+    message += p.name + " × " + qty +
+      " = " + (p.price * qty) + " درهم\n";
+  });
+
+  message += "\nالمجموع: " + total + " درهم";
+
+  let phone = "212639781214";
+  let url = "https://wa.me/" + phone +
+    "?text=" + encodeURIComponent(message);
+
+  window.location.href = url;
+}
