@@ -1,39 +1,158 @@
 
-function checkout(){
-  if(!Object.keys(cart).length){
-    alert("السلة فارغة!");
-    return;
-  }
-
-  let name = prompt("ما اسمك؟");
-  if(!name) return;
-
-  let city = prompt("ما هي مدينتك؟");
-  if(!city) return;
-
-  let address = prompt("أدخل عنوان التوصيل:");
-  if(!address) return;
-
-  let message = "طلب جديد من ERaji Marketplace\n\n";
-  message += "الاسم: " + name + "\n";
-  message += "المدينة: " + city + "\n";
-  message += "العنوان: " + address + "\n\n";
-  message += "المنتجات:\n";
-
-  let total = 0;
-
-  Object.entries(cart).forEach(([id,qty])=>{
-    let p = products.find(x=>x.id == id);
-    total += p.price * qty;
-    message += p.name + " × " + qty +
-      " = " + (p.price * qty) + " درهم\n";
-  });
-
-  message += "\nالمجموع: " + total + " درهم";
-
-  let phone = "212639781214";
-  let url = "https://wa.me/" + phone +
-    "?text=" + encodeURIComponent(message);
-
-  window.location.href = url;
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ERaji Marketplace</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#15110f;color:#fff;
+ font-family:Arial,sans-serif;padding-bottom:90px
 }
+header{padding:25px 20px 15px}
+.top{display:flex;justify-content:space-between;align-items:center}
+h1{color:#ffb49c;font-size:30px;margin:0}
+.welcome{color:#bbb;margin-top:8px}
+.icons{display:flex;gap:12px}
+.icon{background:#29221e;padding:13px;border-radius:50%;font-size:22px}
+.search{margin-top:28px;background:#211b17;border:1px solid #51453e;
+ border-radius:22px;padding:17px;color:white;width:100%;font-size:16px}
+.categories{display:flex;gap:10px;overflow:auto;padding:15px 20px}
+.cat{white-space:nowrap;background:#211b17;border:1px solid #51453e;
+ border-radius:30px;padding:13px 20px;color:white;cursor:pointer}
+.cat.active{background:#ffb49c;color:#44251b}
+.banner{margin:10px 20px;background:linear-gradient(120deg,#c45126,#87351e);
+ border-radius:35px;padding:30px 22px;min-height:230px}
+.banner small{background:#ffffff35;padding:10px;border-radius:20px}
+.banner h2{font-size:30px;margin-top:30px}
+.banner p{color:#f5d3c3}
+.banner button{background:white;color:#a64b2c;border:0;
+ border-radius:20px;padding:15px 25px;font-size:17px}
+section{padding:15px 20px}
+.section-title{font-size:25px;margin:20px 0}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.product{background:#29211c;border:1px solid #51453e;border-radius:25px;overflow:hidden}
+.photo{height:155px;background:linear-gradient(140deg,#ffe0a3,#ffb85c);
+ display:flex;align-items:center;justify-content:center;font-size:65px;position:relative}
+.heart{position:absolute;top:10px;left:10px;background:#332720;
+ border:0;border-radius:50%;padding:9px;font-size:20px;color:white}
+.discount{position:absolute;right:10px;top:10px;background:#ffb49c;
+ color:#542a1b;border-radius:12px;padding:8px;font-size:12px}
+.info{padding:13px}
+.info h3{font-size:16px;line-height:1.5;margin:0 0 10px}
+.price{color:#ffb49c;font-size:18px;font-weight:bold}
+.add{background:#ffb49c;color:#382019;border:0;border-radius:12px;
+ padding:10px;width:100%;margin-top:12px;font-weight:bold}
+nav{position:fixed;bottom:0;left:0;right:0;background:#30241f;
+ display:flex;justify-content:space-around;padding:13px 4px;
+ border-top:1px solid #57443b}
+nav button{background:none;border:0;color:#c9b8ae;font-size:13px}
+nav span{display:block;font-size:24px;margin-bottom:5px}
+nav button.active{color:#ffb49c}
+.empty{color:#bbb;text-align:center;padding:30px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="top">
+  <div>
+   <h1>سوق</h1>
+   <div class="welcome">👋 مرحبا Admin</div>
+  </div>
+  <div class="icons">
+   <div class="icon" onclick="showCart()">🛒 <small id="cartCount">0</small></div>
+   <div class="icon" onclick="alert('مرحبا بك في المحادثات')">💬</div>
+  </div>
+ </div>
+ <input class="search" id="search" placeholder="🔍 ابحث عن منتج..."
+ oninput="render()">
+</header>
+
+<div class="categories" id="categories">
+ <button class="cat active" onclick="setCategory('الكل',this)">الكل</button>
+ <button class="cat" onclick="setCategory('إلكترونيات',this)">📱 إلكترونيات</button>
+ <button class="cat" onclick="setCategory('أزياء',this)">👗 أزياء</button>
+ <button class="cat" onclick="setCategory('منزل',this)">🏠 منزل</button>
+ <button class="cat" onclick="setCategory('إكسسوارات',this)">⌚ إكسسوارات</button>
+</div>
+
+<div class="banner">
+ <small>عرض هذا الأسبوع</small>
+ <h2>خصم حتى 40%</h2>
+ <p>على تشكيلة المنتجات المختارة</p>
+ <button onclick="document.getElementById('products').scrollIntoView()">تسوق الآن</button>
+ 🛍️
+</div>
+
+<section>
+ <h2 class="section-title">🔥 الأكثر مبيعاً</h2>
+ <div class="products" id="products"></div>
+</section>
+
+<nav>
+ <button class="active" onclick="home()"><span>⌂</span>الرئيسية</button>
+ <button onclick="showFavorites()"><span>♡</span>المفضلة</button>
+ <button onclick="showOrders()"><span>▤</span>طلباتي</button>
+ <button onclick="showCart()"><span>🛒</span>السلة</button>
+ <button onclick="alert('حسابي')"><span>♙</span>حسابي</button>
+</nav>
+
+<script>
+const products=[
+ {id:1,name:"سماعات لاسلكية احترافية",price:199,discount:30,category:"إلكترونيات",emoji:"🎧"},
+ {id:2,name:"كتاب العادات الذرية",price:120,discount:21,category:"منزل",emoji:"📖"},
+ {id:3,name:"هاتف ذكي",price:1499,discount:15,category:"إلكترونيات",emoji:"📱"},
+ {id:4,name:"ساعة أنيقة",price:250,discount:20,category:"إكسسوارات",emoji:"⌚"},
+ {id:5,name:"حذاء رياضي",price:299,discount:10,category:"أزياء",emoji:"👟"},
+ {id:6,name:"حقيبة عصرية",price:180,discount:25,category:"أزياء",emoji:"👜"}
+];
+let category="الكل",cart=[],favorites=[],mode="home";
+
+function render(){
+ const q=document.getElementById("search").value.toLowerCase();
+ let list=products.filter(p=>
+ (category==="الكل"||p.category===category)&&
+ p.name.toLowerCase().includes(q)
+ );
+ if(mode==="favorites")list=list.filter(p=>favorites.includes(p.id));
+ if(mode==="cart")list=products.filter(p=>cart.includes(p.id));
+ document.getElementById("products").innerHTML=list.map(p=>`
+ <div class="product">
+  <div class="photo">
+   ${p.emoji}
+   <span class="discount">خصم ${p.discount}%</span>
+   <button class="heart" onclick="favorite(${p.id})">
+    ${favorites.includes(p.id)?"❤️":"♡"}
+   </button>
+  </div>
+  <div class="info">
+   <h3>${p.name}</h3>
+   <div class="price">${p.price} درهم</div>
+   <button class="add" onclick="addCart(${p.id})">أضف إلى السلة 🛒</button>
+  </div>
+ </div>`).join("")||'<div class="empty">لا توجد منتجات هنا</div>';
+ document.getElementById("cartCount").innerText=cart.length;
+}
+function setCategory(c,el){
+ category=c;mode="home";
+ document.querySelectorAll(".cat").forEach(b=>b.classList.remove("active"));
+ el.classList.add("active");render();
+}
+function favorite(id){
+ favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+ render();
+}
+function addCart(id){
+ cart.push(id);render();alert("تمت إضافة المنتج إلى السلة");
+}
+function showCart(){mode="cart";category="الكل";render()}
+function showFavorites(){mode="favorites";category="الكل";render()}
+function home(){mode="home";category="الكل";render()}
+function showOrders(){alert("لا توجد طلبات حاليا")}
+render();
+</script>
+</body>
+</html>
